@@ -18,7 +18,7 @@ import {
   Quote,
   Send
 } from 'lucide-react';
-import { useState, useEffect, useCallback, useRef, FormEvent } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 // --- Components ---
 
@@ -35,6 +35,7 @@ const Navbar = () => {
   const navLinks = [
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
+    { name: 'Gallery', href: '#gallery' },
     { name: 'Ventures', href: '#ventures' },
     { name: 'Testimonials', href: '#testimonials' },
     { name: 'Contact', href: '#contact' },
@@ -265,7 +266,7 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-8 mb-12">
           {services.map((s, i) => (
             <motion.div
               key={s.title}
@@ -282,6 +283,64 @@ const Services = () => {
               <p className="text-slate-400 leading-relaxed">
                 {s.desc}
               </p>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <a 
+            href="https://sntradehub.com" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="gold-button inline-flex items-center gap-2 group"
+          >
+            Visit My Ecommerce Site <ExternalLink size={18} className="group-hover:translate-x-1 transition-transform" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Gallery = () => {
+  const images = [
+    { src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800", title: "Corporate Strategy" },
+    { src: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&q=80&w=800", title: "Tech Innovation" },
+    { src: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=800", title: "Business Leadership" },
+    { src: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800", title: "Financial Auditing" },
+    { src: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=800", title: "Software Development" },
+    { src: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800", title: "Strategic Planning" },
+  ];
+
+  return (
+    <section id="gallery" className="py-24 bg-navy-950">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-serif font-bold mb-4">Gallery</h2>
+          <p className="text-slate-400 max-w-2xl mx-auto">
+            A visual journey through my professional ventures, speaking engagements, and technological projects.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {images.map((img, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="group relative aspect-square overflow-hidden rounded-xl glass-card"
+            >
+              <img 
+                src={img.src} 
+                alt={img.title} 
+                className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-navy-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6">
+                <h3 className="text-xl font-bold text-white text-center">{img.title}</h3>
+              </div>
             </motion.div>
           ))}
         </div>
@@ -434,12 +493,10 @@ const Testimonials = () => {
   );
 };
 
-
-
 const Contact = () => {
-  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [formStatus, setFormStatus] = useState('idle');
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setFormStatus('submitting');
     
@@ -622,6 +679,7 @@ const Footer = () => {
           <div className="flex gap-8 text-sm font-medium text-slate-400">
             <a href="#about" className="hover:text-gold-400 transition-colors">About</a>
             <a href="#services" className="hover:text-gold-400 transition-colors">Services</a>
+            <a href="#gallery" className="hover:text-gold-400 transition-colors">Gallery</a>
             <a href="#ventures" className="hover:text-gold-400 transition-colors">Ventures</a>
             <a href="#contact" className="hover:text-gold-400 transition-colors">Contact</a>
           </div>
@@ -645,6 +703,7 @@ export default function App() {
         <Hero />
         <About />
         <Services />
+        <Gallery />
         <Ventures />
         <Stats />
         <Testimonials />
@@ -654,4 +713,3 @@ export default function App() {
     </div>
   );
 }
-
